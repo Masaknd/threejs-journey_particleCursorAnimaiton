@@ -15,9 +15,9 @@ void main(){
     float pictureIntensity = texture(uPictureTexture, uv).r; // Only Red Channel
 
     // Point size
-    gl_PointSize = 0.3 * pictureIntensity * uResolution.y;
+    gl_PointSize = 0.15 * pictureIntensity * uResolution.y;
     gl_PointSize *= (1.0 / - viewPosition.z);
 
     // Varying
-    vColor = vec3 (pictureIntensity);
+    vColor = vec3(pow(pictureIntensity, 2.0));
 }
