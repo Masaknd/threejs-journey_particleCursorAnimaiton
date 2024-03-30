@@ -1,0 +1,23 @@
+uniform vec2 uResolution;
+uniform sampler2D uPictureTexture;
+
+varying vec3 vColor;
+
+
+void main(){
+    vec4 modelPosition = modelMatrix * vec4(position, 1.0);
+    vec4 viewPosition = viewMatrix * modelPosition;
+    vec4 projectedPosition = projectionMatrix * viewPosition;
+
+    gl_Position = projectedPosition;
+
+    // Picture
+    float pictureIntensity = texture(uPictureTexture, uv).r; // Only Red Channel
+
+    // Point size
+    gl_PointSize = 0.3 * pictureIntensity * uResolution.y;
+    gl_PointSize *= (1.0 / - viewPosition.z);
+
+    // Varying
+    vColor = vec3 (pictureIntensity);
+}
