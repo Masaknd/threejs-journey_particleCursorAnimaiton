@@ -89,7 +89,17 @@ document.body.append(displacement.canvas);
 
 // Context
 displacement.context = displacement.canvas.getContext("2d");
+// displacement.context.fillStyle = "yellowgreen";
 displacement.context.fillRect(0, 0, displacement.canvas.width, displacement.canvas.height);
+
+// Glow image
+displacement.glowImage = new Image();
+displacement.glowImage.src = "./glow.png";
+
+// Just a little test to make sure the image is loaded or not
+// window.setTimeout(() => {
+//   displacement.context.drawImage(displacement.glowImage, 20, 20, 32, 32);
+// }, 1000);
 
 /**
  * Particles
