@@ -135,6 +135,7 @@ const particlesMaterial = new THREE.ShaderMaterial({
   uniforms: {
     uResolution: new THREE.Uniform(new THREE.Vector2(sizes.width * sizes.pixelRatio, sizes.height * sizes.pixelRatio)),
     uPictureTexture: new THREE.Uniform(textureLoader.load("./picture-4.png")),
+    uDisplacementTexture: new THREE.Uniform(uDisplacementTexture),
   },
 });
 const particles = new THREE.Points(particlesGeometry, particlesMaterial);
@@ -177,6 +178,7 @@ const tick = () => {
 
   // Texture
   displacement.texture.needsUpdate = true;
+
   // Render
   renderer.render(scene, camera);
 
