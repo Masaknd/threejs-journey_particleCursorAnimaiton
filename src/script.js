@@ -105,10 +105,7 @@ displacement.glowImage.src = "./glow.png";
 // }, 1000);
 
 // Interactive plane (for using Raycaster)
-displacement.interactivePlane = new THREE.Mesh(
-  new THREE.PlaneGeometry(10, 10),
-  new THREE.MeshBasicMaterial({ color: "red" })
-);
+displacement.interactivePlane = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.MeshBasicMaterial({ color: "red" }));
 displacement.interactivePlane.visible = false;
 scene.add(displacement.interactivePlane);
 // Raycaster
@@ -123,6 +120,9 @@ window.addEventListener("pointermove", (event) => {
   displacement.screenCursor.y = -(event.clientY / sizes.height) * 2 + 1;
   // console.log(displacement.screenCursor.y);
 });
+
+// Texture
+displacement.texture = new THREE.CanvasTexture(displacement.canvas);
 
 /**
  * Particles
@@ -158,8 +158,8 @@ const tick = () => {
 
     displacement.canvasCursor.x = uv.x * displacement.canvas.width;
     displacement.canvasCursor.y = (1 - uv.y) * displacement.canvas.height;
-  //   console.log(`screen ${displacement.screenCursor.x}`);
-  //   console.log(`canvas ${displacement.canvasCursor.x}`);
+    //   console.log(`screen ${displacement.screenCursor.x}`);
+    //   console.log(`canvas ${displacement.canvasCursor.x}`);
   }
 
   /**
@@ -175,6 +175,8 @@ const tick = () => {
   displacement.context.globalAlpha = 1;
   displacement.context.drawImage(displacement.glowImage, displacement.canvasCursor.x - glowSize * 0.5, displacement.canvasCursor.y - glowSize * 0.5, glowSize, glowSize);
 
+  // Texture
+  displacement.texture.needsUpdate = true;
   // Render
   renderer.render(scene, camera);
 
