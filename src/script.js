@@ -87,6 +87,7 @@ displacement.canvas.style.left = 0;
 displacement.canvas.style.width = "256px";
 displacement.canvas.style.height = "256px";
 displacement.canvas.style.zIndex = 10;
+displacement.canvas.style.visibility = "hidden";
 
 document.body.append(displacement.canvas);
 
