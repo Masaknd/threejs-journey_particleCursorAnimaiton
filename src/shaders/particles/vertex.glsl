@@ -2,6 +2,9 @@ uniform vec2 uResolution;
 uniform sampler2D uPictureTexture;
 uniform sampler2D uDisplacementTexture;
 
+attribute float aIntensity;
+attribute float aAngle;
+
 varying vec3 vColor;
 
 
@@ -9,16 +12,19 @@ void main(){
     // Displacement
     vec3 newPosition = position;
     float displacementIntensity = texture(uDisplacementTexture, uv).r;
+    displacementIntensity = smoothstep(0.1,0.3, displacementIntensity);
 
     vec3 displacement = vec3(
-        0.0,
-        0.0,
+        cos(aAngle) * 2.0,
+        sin(aAngle) * 2.0,
         1.0
     );
+    displacement = normalize(displacement);
     displacement *= displacementIntensity;
     displacement *= 3.0;
+    displacement *= aIntensity;
 
-    newPosition += displacementIntensity;
+    newPosition += displacement;
 
     // Final position
     vec4 modelPosition = modelMatrix * vec4(newPosition, 1.0);
