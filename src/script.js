@@ -129,13 +129,20 @@ displacement.texture = new THREE.CanvasTexture(displacement.canvas);
  */
 const particlesGeometry = new THREE.PlaneGeometry(10, 10, 128, 128);
 
+const intensitiesArray = new Float32Array(particlesGeometry.attributes.position.count)
+console.log(particlesGeometry.attributes.position.count);
+for (let i = 0; i < particlesGeometry.attributes.position.count; i++){
+  intensitiesArray[i] = Math.random()
+}
+particlesGeometry.setAttribute(aIntensity, new THREE.BufferAttribute(intensitiesArray, 1))
+
 const particlesMaterial = new THREE.ShaderMaterial({
   vertexShader: particlesVertexShader,
   fragmentShader: particlesFragmentShader,
   uniforms: {
     uResolution: new THREE.Uniform(new THREE.Vector2(sizes.width * sizes.pixelRatio, sizes.height * sizes.pixelRatio)),
     uPictureTexture: new THREE.Uniform(textureLoader.load("./picture-4.png")),
-    uDisplacementTexture: new THREE.Uniform(uDisplacementTexture),
+    uDisplacementTexture: new THREE.Uniform(displacement.texture),
   },
 });
 const particles = new THREE.Points(particlesGeometry, particlesMaterial);
