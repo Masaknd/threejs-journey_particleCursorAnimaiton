@@ -65,12 +65,12 @@ h6 {
   top: 0;
   left: 0;
   outline: none;
-  }
+}
 
-/* .sub-canvas {
+.sub-canvas {
   position: fixed;
   top: 0;
   left: 0;
-  width: 512px;
-  height: 512px;
-} */
+  width: 100%;
+  height: auto;
+}
